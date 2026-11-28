@@ -996,6 +996,38 @@ function crearProductos() {
 
   registrarImagenesDiferidas(contenedorRecienLlegados);
 
+  const regalos = document.getElementById("navidadRegalosLista");
+  const seccionRegalos = document.querySelector(".navidad-regalos");
+  if (regalos && seccionRegalos) {
+    desregistrarImagenesDiferidas(regalos);
+    const seleccion = productos.map((producto, index) => ({ producto, index }))
+      .filter(({ producto }) => !producto.agotado && Number(producto.precio) > 0 && Number(producto.precio) <= 10)
+      .slice(0, 6);
+    regalos.replaceChildren(...seleccion.map(({ producto, index }) => {
+      const tarjeta = document.createElement("button");
+      tarjeta.type = "button";
+      tarjeta.className = "navidad-regalo-card";
+      tarjeta.setAttribute("aria-label", `Ver ${producto.nombre}, S/ ${producto.precio}`);
+      const imagen = document.createElement("img");
+      imagen.src = producto.imagen || "img/favicon.png";
+      imagen.alt = "";
+      imagen.loading = "lazy";
+      imagen.onerror = () => { imagen.onerror = null; imagen.src = "img/favicon.png"; };
+      const info = document.createElement("span");
+      info.className = "navidad-regalo-info";
+      const nombre = document.createElement("span");
+      nombre.className = "navidad-regalo-nombre";
+      nombre.textContent = producto.nombre;
+      const precio = document.createElement("strong");
+      precio.textContent = `S/ ${producto.precio}`;
+      info.append(nombre, precio);
+      tarjeta.append(imagen, info);
+      tarjeta.addEventListener("click", () => abrirModal(index));
+      return tarjeta;
+    }));
+    seccionRegalos.hidden = seleccion.length === 0 || !document.documentElement.classList.contains("tema-navidad");
+  }
+
 }
 
 const favoritosSheet = document.getElementById("favoritosSheet");

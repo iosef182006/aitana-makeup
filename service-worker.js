@@ -1,4 +1,4 @@
-const CACHE_VERSION = "aitana-pwa-v39";
+const CACHE_VERSION = "aitana-pwa-v47";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const NETWORK_CACHE = `${CACHE_VERSION}-network`;
 
@@ -8,6 +8,8 @@ const ESSENTIAL_FILES = [
   "/style.css",
   "/navidad.css",
   "/assets/navidad-fondo.svg",
+  "/assets/navidad-escena.svg",
+  "/assets/navidad-belleza.webp",
   "/halloween/halloween.css",
   "/halloween/halloween.js",
   "/halloween/halloween-sounds.js",

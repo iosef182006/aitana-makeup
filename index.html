@@ -27,6 +27,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Aitana">
+  <script>
+    (() => {
+      const fecha = new Date();
+      const temporada = (fecha.getMonth() === 10 && fecha.getDate() >= 15) ||
+        fecha.getMonth() === 11 || (fecha.getMonth() === 0 && fecha.getDate() <= 6);
+      if (temporada && !/^\/revision\/?$/i.test(location.pathname)) {
+        document.documentElement.classList.add('tema-navidad');
+      }
+    })();
+  </script>
 
   <style>
     :root, html, body, #aitanaSplash, .aitana-splash {
@@ -96,9 +106,11 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
   >
   <link rel="stylesheet" href="style.css?v=22-logo-movil">
+  <link rel="stylesheet" href="navidad.css?v=1">
 </head>
 
 <body>
+<div class="navidad-nieve" aria-hidden="true"><div></div><div></div><div></div></div>
 
 <div class="aitana-splash" id="aitanaSplash" aria-hidden="true" hidden>
   <div class="aitana-splash-contenido" aria-label="Aitana Make Up">
@@ -282,6 +294,17 @@
   </button>
 
 </header>
+
+<section class="navidad-banner" aria-label="Especial de Navidad">
+  <div class="navidad-luces" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="navidad-banner-contenido">
+    <p class="navidad-etiqueta">✦ LA MAGIA DE LA TEMPORADA ✦</p>
+    <h2>Una Navidad <em>para brillar</em></h2>
+    <p>Detalles bonitos, mucho amor y tus favoritos de belleza.</p>
+    <a href="#productos">Descubre el catálogo <span aria-hidden="true">✦</span></a>
+  </div>
+  <div class="navidad-decoracion" aria-hidden="true"><span>✧</span><span>🎁</span><span>✦</span></div>
+</section>
 
 <section class="hero" id="inicio">
   <div class="hero-texto">

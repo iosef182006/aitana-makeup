@@ -1,0 +1,72 @@
+.navidad-banner { display: none; }
+.navidad-nieve { display: none; }
+
+.tema-navidad body {
+  background: #fff4f5 url('assets/navidad-fondo.svg') center top / 760px auto repeat;
+}
+.tema-navidad .navidad-nieve { display: block; position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+.navidad-nieve div { position: absolute; inset: -100% 0 0; opacity: .65; background-image: radial-gradient(3px 3px at 10% 15%, #fff 95%, transparent), radial-gradient(2px 2px at 30% 45%, #fff 95%, transparent), radial-gradient(3px 3px at 55% 25%, #fff 95%, transparent), radial-gradient(2px 2px at 75% 65%, #fff 95%, transparent), radial-gradient(3px 3px at 90% 35%, #fff 95%, transparent); background-size: 270px 240px; animation: nieve-caer 19s linear infinite; filter: drop-shadow(0 1px 2px #bb8491); }
+.navidad-nieve div:nth-child(2) { opacity: .4; background-size: 350px 310px; animation-duration: 27s; animation-delay: -9s; }
+.navidad-nieve div:nth-child(3) { opacity: .5; background-size: 420px 370px; animation-duration: 34s; animation-delay: -17s; }
+@keyframes nieve-caer { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(45px, 50%, 0); } }
+
+.tema-navidad .navidad-banner {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  padding: 64px 8% 55px;
+  color: #fff9f6;
+  background: radial-gradient(ellipse at 85% 10%, #ba5570 0, transparent 42%),
+    radial-gradient(ellipse at 10% 100%, #7e243e 0, transparent 48%),
+    linear-gradient(120deg, #571829, #8c2c48 65%, #a83e58);
+}
+html.modo-standalone.tema-navidad body:not(.pwa-vista-inicio).pwa-navegacion-lista .navidad-banner { display: none; }
+.tema-navidad .navidad-banner::before,
+.tema-navidad .navidad-banner::after {
+  content: '✦  ·  ✧  ·  ✦  ·  ✧';
+  position: absolute;
+  color: #f3d4a5;
+  opacity: .55;
+  letter-spacing: 14px;
+  pointer-events: none;
+}
+.tema-navidad .navidad-banner::before { top: 34%; right: 9%; }
+.tema-navidad .navidad-banner::after { bottom: 12%; right: 20%; }
+.navidad-banner-contenido { position: relative; z-index: 1; max-width: 640px; }
+.navidad-etiqueta { color: #f6dcae; font-size: 12px; font-weight: 700; letter-spacing: .22em; }
+.navidad-banner h2 { margin: 13px 0; font: 500 clamp(2.5rem, 5vw, 4.6rem)/1.02 Georgia, serif; }
+.navidad-banner h2 em { display: block; color: #ffd2de; font-weight: 400; }
+.navidad-banner-contenido > p:not(.navidad-etiqueta) { font-size: 1rem; line-height: 1.6; color: #ffebeb; }
+.navidad-banner a { display: inline-block; margin-top: 23px; padding: 13px 21px; border-radius: 30px; background: #f8e1c8; color: #6e2037; font-weight: 700; text-decoration: none; }
+.navidad-banner a:hover { background: #fff; }
+.navidad-banner a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.navidad-decoracion { position: absolute; right: 15%; top: 28%; display: flex; align-items: center; gap: 20px; color: #f9ddad; font-size: 32px; }
+.navidad-decoracion span:nth-child(2) { font-size: clamp(80px, 10vw, 145px); filter: drop-shadow(0 12px 25px #4e172a66); }
+.navidad-luces { position: absolute; inset: 0 0 auto; height: 24px; display: flex; justify-content: space-around; border-top: 2px solid #e2bb8b; }
+.navidad-luces span { width: 8px; height: 13px; border-radius: 50% 50% 45% 45%; background: #ffe2a6; box-shadow: 0 0 12px #ffdb9c; }
+.navidad-luces span:nth-child(3n) { background: #ffd1dd; box-shadow: 0 0 12px #ffb9cf; }
+.tema-navidad .header { border-bottom-color: #e8c7cb; }
+.tema-navidad .hero { background: linear-gradient(135deg, #fff7f6, #fce6e9); }
+.tema-navidad .logo img { border-color: #c99381; }
+.tema-navidad .productos, .tema-navidad .home-premium, .tema-navidad .entregas-aitana, .tema-navidad .ayuda { background: transparent; }
+.tema-navidad .catalogo-panel { background: rgba(255, 250, 249, .96); border: 1px solid #eccbd0; box-shadow: 0 16px 48px #873e4d17; }
+.tema-navidad .recien-llegados { background: linear-gradient(135deg, #fff9f7, #fbe9eb); border: 1px solid #efd1d2; }
+.tema-navidad .beneficios-home, .tema-navidad .ayuda-tarjeta, .tema-navidad .entrega-tarjeta, .tema-navidad .busca-hoy-card { border-color: #edcbd0; background-color: #fffaf9; }
+.tema-navidad .producto { border: 1px solid #efd7d8; box-shadow: 0 8px 24px #8b43500d; }
+.tema-navidad .producto:hover { border-color: #cd9098; }
+.tema-navidad .producto-imagen { background: linear-gradient(145deg, #fff, #fff1f2); }
+.tema-navidad .catalogo-mini, .tema-navidad .busca-hoy-encabezado > span { color: #a23a52; }
+.tema-navidad .catalogo-encabezado h2, .tema-navidad .recien-llegados-encabezado h2 { color: #70283b; }
+.tema-navidad .catalogo-encabezado h2::after { content: ' ✦'; color: #c59b63; font-size: .6em; }
+.tema-navidad footer { border-top: 3px solid #caa176; }
+@media (max-width: 768px) {
+  .tema-navidad .navidad-banner { padding: 47px 6% 39px; }
+  .navidad-banner-contenido { max-width: 78%; }
+  .navidad-banner h2 { font-size: clamp(2.2rem, 9vw, 3.3rem); }
+  .navidad-banner-contenido > p:not(.navidad-etiqueta) { font-size: .92rem; }
+  .navidad-etiqueta { font-size: 10px; letter-spacing: .13em; }
+  .navidad-decoracion { right: 3%; top: 38%; gap: 0; }
+  .navidad-decoracion span:first-child, .navidad-decoracion span:last-child { display: none; }
+  .navidad-decoracion span:nth-child(2) { font-size: 65px; }
+}
+@media (prefers-reduced-motion: reduce) { .navidad-banner *, .navidad-nieve div { animation: none !important; } }
